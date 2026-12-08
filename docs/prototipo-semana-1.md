@@ -9,7 +9,7 @@
 - **3 armas** de papéis opostos (design bible §2: pistola, espingarda, submetralhadora).
 - **3 tipos de inimigo**.
 - **1 fase** curta com **1 chefe** (retângulo grande com padrão de tiro) e **1 abrigo grande** (a "casa" ou o "veículo") que bloqueia os tiros do chefe.
-- **Fora:** arte, som, menu, co-op, mais de 1 fase, pontuação, bomba (entra só se sobrar tempo; é o item que o design bible já deixa para depois da 3ª arma).
+- **Fora:** arte, som, menu, co-op, mais de 1 fase, pontuação. A **bomba** entrou em 2026-12-08 por ter sobrado tempo (design bible §2); é o primeiro item a cortar se atrapalhar o teste do abrigo.
 
 ## Regras técnicas (ADR 0001) [C]
 - Projeto Godot **novo**, não o do spike; do spike só se aproveita o **que se aprendeu**. Local do projeto: **`src/`** no repositório (esqueleto em [`src/README.md`](../src/README.md)); o do spike fica fora e é descartado.
@@ -46,7 +46,7 @@ Se o protótipo estourar **2x a semana**, **encolher o jogo completo** (6 → 4 
 ## O que registrar durante a semana [C]
 Para responder ao P2 sem depender da memória:
 - **Tempo gasto por dia** e onde estourou (calibra o custo do resto).
-- **Decisões abertas** que o protótipo fecha, com o resultado: cobertura por **botão × automática**; câmera **travada × livre** (design bible §3 e §5).
+- **Decisões abertas** que o protótipo fecha, com o resultado: cobertura por **botão × automática** (começar pela automática, comparar com o botão) e câmera **travada × livre** (livre, com trava só no chefe) — decisões de 2026-12-08 a validar aqui (design bible §3 e §5).
 - **Por tentativa** (jogando): tempo até a 1ª ação correta, nº de tentativas até vencer (a **1ª tentativa separada**), onde morreu, se usou o abrigo e se foi **por escolha**, se quis "mais uma".
 - **Calibração:** `hipótese → mudança → resultado → decisão`, um parâmetro por vez (método §7).
 
@@ -78,5 +78,5 @@ Qualquer mudança de escopo vira **emenda datada** no ADR 0004; o resultado vira
 ## Pendências
 - [ ] Executar o spike 01 (define entrada por dispositivo e a variante da cobertura).
 - [x] Local do projeto Godot: `src/` (esqueleto escrito em 2026-12-08).
-- [ ] Escolher e nomear as 3 armas e os 3 inimigos (design bible).
+- [x] Escolher e nomear as 3 armas e os 3 inimigos (design bible §2): aceitos em 2026-12-08.
 - [ ] Reservar a semana e o dia do jogo frio (dia seguinte ao congelamento).

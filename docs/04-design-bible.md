@@ -32,11 +32,12 @@ Pilar 1: **arma certa na hora certa** [M]. Regra de ouro [C]: **toda arma tem pa
 
 | Arma (nome provisório) | Papel | Fraqueza | Ensina |
 | --- | --- | --- | --- |
-| Pistola | Precisão e munição sobrando, em alvos isolados | Fraca contra grupo e blindagem | Mirar e economizar |
-| Espingarda | Curta distância, derruba grupo perto | Inútil de longe; poucas cargas | Chegar perto com risco |
-| Submetralhadora | Cadência alta para pressionar | Gasta munição rápido; imprecisa | Gerir munição |
+| Pistola (*Calibre Pequeno*) | Precisão e munição sobrando, em alvos isolados | Fraca contra grupo e blindagem | Mirar e economizar |
+| Espingarda (*Cano Duplo*) | Curta distância, derruba grupo perto | Inútil de longe; poucas cargas | Chegar perto com risco |
+| Submetralhadora (*Rajada de Balancete*) | Cadência alta para pressionar | Gasta munição rápido; imprecisa | Gerir munição |
 
-- **Bomba:** consumível limitado, área de efeito; serve contra abrigo inimigo e grupo parado [C]. Fica para depois da 3ª arma se a régua de corte apertar.
+- **Nomes [M] 2026-12-08 (provisórios, aceitos):** armas *Calibre Pequeno*, *Cano Duplo*, *Rajada de Balancete*; inimigos *Capanga* (avança, porrada), *Atirador de Esquina* (tiro avisado, pressão), *Blindado de Cofre* (aguenta mais, atira de longe); chefe da fase 1 *Capanga-Mor*. Trocar um nome é só editar o JSON de dados.
+- **Bomba:** consumível limitado, área de efeito; serve contra abrigo inimigo e grupo parado [C]. **Entrou no protótipo** (2026-12-08, sobrou tempo): 3 por jogador, raio e dano em `data/bomba.json`, fere o próprio jogador no raio; a calibrar no P2. Se atrapalhar a leitura do teste do abrigo, cortar (régua do ADR 0004).
 - **Porrada:** ataque curto, sem munição, para quando o jogador fica sem tiro; **não** é arma principal (o jogo é run and gun) [C].
 
 ## 3. Abrigo e cobertura
@@ -47,18 +48,19 @@ Cobertura **não é pilar**, é **situacional e subordinada ao ritmo** [pitch; A
 - **Regra de ritmo:** nenhum encontro **exige** passar tempo em cobertura; o abrigo é uma **escolha mais segura**, nunca a única forma de vencer [C].
 - **Sair da cobertura tem custo** (ficar **exposto**), e atirar de dentro dela expõe por um instante [ADR 0002]; o custo exato é calibrado no P2.
 - **Abrigos podem ser destruídos** pelo chefe ou por explosão, o que força o jogador a se mover (impede o "anda e para") [C].
+- **Decisão [M] 2026-12-08: no P2 começar pela cobertura automática** (agachar ao ficar atrás do abrigo, com custo de ficar exposto ao atirar ou sair) e **comparar com a variante por botão** por um alternador de depuração. Se a automática já for usada por escolha, o botão não entra.
 - **Fallback registrado (ADR 0004):** se o P2 mostrar que o jogador não usa o abrigo por escolha, ele vira **automático** (agachar atrás do objeto) ou o eixo é revisto.
 - **Leitura visual:** o abrigo se distingue do cenário comum pelo contorno e topo claro (style guide).
 
 ## 4. Inimigos [C]
 - **3 tipos no protótipo**, cada um exigindo uma resposta diferente (ex.: um que pressiona de longe, um que avança, um blindado que pede a arma certa). Os papéis finais saem do P2.
-- Inimigo **telegrafa** o ataque antes de atirar (leitura justa); nada de dano sem aviso visual ou sonoro.
+- Inimigo **telegrafa** o ataque antes de atirar (leitura justa); nada de dano sem aviso visual ou sonoro. No protótipo o telégrafo é: corpo piscando mais rápido, "!" e o ataque desenhado (linhas de mira ou zona do golpe), tudo em vermelho de ameaça [C, a validar jogando].
 - Inimigo **só ataca dentro da tela** (com folga): ataque de fora da tela não tem aviso legível. 👤✅ Achado por **verificação humana** (o Marcelo jogando, 2026-12-08: "morri, mas não vi disparo"): o chefe atirava de fora da tela. Tiros de inimigo são maiores que os do jogador, para serem vistos a tempo.
 - **Troca de paleta** gera variações baratas, mas inimigo de **papel** diferente muda de silhueta (style guide).
 - **Cobertura bilateral** (inimigos também usam abrigos) é hipótese a testar, não regra.
 
 ## 5. Câmera e avanço
-- **Rolagem lateral** em direção ao chefe [M]. **Decisão pendente (ADR 0004):** travar a câmera por encontro × rolagem livre; testar no P2.
+- **Rolagem lateral** em direção ao chefe [M]. **Decisão [M] 2026-12-08:** rolagem **livre** na fase 1, com **trava curta só na arena do chefe**. Trava por encontro fica para a fase 3; rolagem forçada, para a fase 4 (trem). Validar no P2 (ADR 0004).
 - Para co-op futuro, a câmera acompanha **N jogadores** por índice; no protótipo é solo, mas nada pode supor um único jogador (ADR 0001).
 
 ## 6. Estrutura das 6 fases e dificuldade
@@ -76,7 +78,7 @@ O humor sombrio é **constante**: aparece em inimigos, falas, letreiros e cenár
 
 ## Pendências do design bible
 - [ ] Confirmar a regra de falha (vida/tentativas, sem tempo limite) e o que o abrigo bloqueia ou não.
-- [ ] Decidir cobertura por botão × automática e câmera travada × livre (P2).
-- [ ] Escolher e nomear as 3 armas do protótipo e os 3 inimigos.
+- [x] Cobertura (começar automática, comparar com botão) e câmera (livre, trava só no chefe): decididas em 2026-12-08, a validar no P2.
+- [x] Nomes das 3 armas e dos 3 inimigos: aceitos em 2026-12-08 (provisórios).
 - [ ] Calibrar todos os números no P2 (1ª tentativa do Marcelo em destaque; robô só como piso de viabilidade).
 - [ ] Depois do P2: `05-matriz-de-conteudo.md` e a composição das 6 fases.
