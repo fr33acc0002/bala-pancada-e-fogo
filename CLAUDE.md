@@ -21,9 +21,10 @@ Este arquivo orienta o Claude Code (claude.ai/code) ao trabalhar neste repositó
 
 ## Comandos
 
-Ainda não há projeto Godot, build, lint nem testes (`src/` vazio; `test/` só tem dados do editor). O que roda hoje:
+O protótipo (esqueleto em GDScript) fica em `src/` (ver `src/README.md`); `test/` só tem dados do editor. Não há build nem lint. O que roda hoje:
 
 - Regerar a arte do spike (determinístico, só Pillow): `python3 tools/art/gen_spike.py` → grava em `assets/spike/`.
+- Teste de fumaça do protótipo, sem janela: `<godot> --headless --path src -s res://tools/smoke_test.gd` (imprime `SMOKE OK`; na 1ª vez rodar antes `--import`).
 - Editor Godot 4.7.2 (disco externo): `/media/marcelo/623CCDB03CCD7F91/zArmazenamento/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64`. O projeto do spike 01 fica **fora do repositório** (`.../godot/spike-godot-01/`) e é descartável.
 
 ## Regras

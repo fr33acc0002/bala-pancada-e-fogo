@@ -24,7 +24,7 @@
 ## Preparação (10 min)
 0. **Instalar tudo no disco externo** (decisão do Marcelo): o disco principal tem ~17 GB livres. Usar `/media/marcelo/623CCDB03CCD7F91/zArmazenamento/godot/` para o editor e os export templates, e criar o projeto do spike aí também.
 1. Baixar a **versão estável mais recente do Godot 4** (não a versão .NET/C#; vamos usar GDScript). Anotar a versão.
-2. Instalar também os **modelos de exportação (export templates)** da mesma versão (precisam bater com o editor). **Ainda não instalados** (2026-12-08). O diretório `godot/4.7.2/` tem o arquivo `_sc_` (modo autocontido), então os templates devem ir para `editor_data/` ali, no disco externo, e não para `~/.local/share/godot` no disco principal; conferir em Editor > Gerenciar modelos de exportação.
+2. Instalar também os **modelos de exportação (export templates)** da mesma versão (precisam bater com o editor). **Já instalados** (conferido em 2026-12-08): `godot/4.7.2/editor_data/export_templates/4.7.2.stable/` (~2 GB, disco externo, via `_sc_`), com `version.txt` = `4.7.2.stable`, checksum SHA-512 do `.tpz` OK e os templates `web_nothreads_*` (single-thread) presentes. Falta só confirmar no editor, em Project > Export, que o preset Web não mostra aviso de templates ausentes.
 3. Criar um projeto novo **fora do repositório** (ex.: `/media/marcelo/623CCDB03CCD7F91/zArmazenamento/godot/spike-godot-01/`) com o renderizador **Compatibility** (é o único com suporte web, ADR 0001).
 4. Ter à mão: 1 controle USB (ou 2), teclado, Chromium/Chrome e Firefox.
 

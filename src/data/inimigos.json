@@ -1,0 +1,9 @@
+{
+  "_aviso": "Números são HIPÓTESES (P2). 'ataque': 'distancia' atira; 'corpo' bate. 'reducao_dano' 0 a 1 (blindagem); 'perfura' da arma a anula em parte.",
+  "tipos": {
+    "pressao":  {"vida": 3,  "tamanho": [30, 46],  "velocidade": 0,   "ataque": "distancia", "alcance_ataque": 700,  "cadencia": 2.0, "telegrafia": 0.5, "tiros": 1, "dispersao_graus": 0,  "dano": 1.0, "velocidade_proj": 500, "alcance": 800,  "reducao_dano": 0.0},
+    "avanca":   {"vida": 4,  "tamanho": [30, 46],  "velocidade": 120, "ataque": "corpo",     "alcance_ataque": 48,   "cadencia": 1.2, "telegrafia": 0.4, "tiros": 0, "dispersao_graus": 0,  "dano": 1.0, "velocidade_proj": 0,   "alcance": 0,    "reducao_dano": 0.0},
+    "blindado": {"vida": 8,  "tamanho": [36, 56],  "velocidade": 0,   "ataque": "distancia", "alcance_ataque": 600,  "cadencia": 2.5, "telegrafia": 0.6, "tiros": 1, "dispersao_graus": 0,  "dano": 1.0, "velocidade_proj": 450, "alcance": 700,  "reducao_dano": 0.6},
+    "chefe":    {"vida": 40, "tamanho": [90, 120], "velocidade": 0,   "ataque": "distancia", "alcance_ataque": 1200, "cadencia": 2.5, "telegrafia": 0.8, "tiros": 3, "dispersao_graus": 12, "dano": 1.0, "velocidade_proj": 450, "alcance": 1300, "reducao_dano": 0.0}
+  }
+}

@@ -1,0 +1,24 @@
+; Protótipo da semana 1 (P2), caixa cinza. Ver docs/prototipo-semana-1.md.
+config_version=5
+
+[application]
+
+config/name="bala-pancada-e-fogo (protótipo)"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+Dados="*res://scripts/dados.gd"
+Entrada="*res://scripts/entrada.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

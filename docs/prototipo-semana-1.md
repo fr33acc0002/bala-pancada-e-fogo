@@ -12,7 +12,7 @@
 - **Fora:** arte, som, menu, co-op, mais de 1 fase, pontuação, bomba (entra só se sobrar tempo; é o item que o design bible já deixa para depois da 3ª arma).
 
 ## Regras técnicas (ADR 0001) [C]
-- Projeto Godot **novo**, não o do spike; do spike só se aproveita o **que se aprendeu**. Local do projeto: `[DECIDIR]` (sugestão: `src/` no repositório; o do spike fica fora e é descartado).
+- Projeto Godot **novo**, não o do spike; do spike só se aproveita o **que se aprendeu**. Local do projeto: **`src/`** no repositório (esqueleto em [`src/README.md`](../src/README.md)); o do spike fica fora e é descartado.
 - Renderizador **Compatibility**; exportação web **single-thread**; áudio fora do protótipo.
 - **Estado e entrada por jogador** desde o dia 1, mesmo com um só: cena `Player` por índice, ações `p0_*` (ou o mapa `device → jogador`, conforme o resultado do spike). Nada de variável global "o jogador".
 - **Dados fora do código:** armas, inimigos e abrigos em recursos do Godot ou JSON, para calibrar números sem mexer em lógica.
@@ -77,6 +77,6 @@ Qualquer mudança de escopo vira **emenda datada** no ADR 0004; o resultado vira
 
 ## Pendências
 - [ ] Executar o spike 01 (define entrada por dispositivo e a variante da cobertura).
-- [ ] Decidir o local do projeto Godot (`src/` ou outro).
+- [x] Local do projeto Godot: `src/` (esqueleto escrito em 2026-12-08).
 - [ ] Escolher e nomear as 3 armas e os 3 inimigos (design bible).
 - [ ] Reservar a semana e o dia do jogo frio (dia seguinte ao congelamento).
