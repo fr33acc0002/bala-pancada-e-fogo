@@ -17,7 +17,8 @@ Segue o método de `docs/metodo.md` (8 etapas com portões). Regra do método: *
 | `docs/adr/` | decisões; ver `docs/adr/README.md` |
 | `docs/02-glossario.md`, `03-style-guide.md`, `04-design-bible.md` | **rascunhos [C]** de 2026-12-08, a confirmar pelo Marcelo (o style guide só vale depois do P2) |
 | `docs/05-matriz-de-conteudo.md` | **rascunho [C]** de 2026-12-08 (as 6 fases); só a fase 1 é testada no P2, o resto é hipótese |
-| `docs/playtests/`, `docs/criticas/`, `docs/pedidos/` | vazias |
+| `docs/mapa-de-originalidade.md`, `docs/prototipo-semana-1.md`, `docs/itch-io.md`, `docs/postmortem.md`, `docs/processo.md` | rascunhos e modelos [C] de 2026-12-08 (o postmortem e o processo são registros vivos, em branco até haver o que medir) |
+| `docs/playtests/modelo.md`, `docs/criticas/rubrica.md`, `docs/pedidos/modelo-briefing.md` | modelos de playtest, rubrica do crítico e briefing; as pastas ainda não têm registros reais |
 | `src/`, `test/` | vazias (o projeto Godot ainda não foi criado; ver spike no ADR 0001) |
 
 ## Atalhos (symlinks)
