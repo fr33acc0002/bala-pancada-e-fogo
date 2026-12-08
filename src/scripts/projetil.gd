@@ -31,11 +31,16 @@ func _ready() -> void:
 		collision_layer = Camadas.PROJ_INIMIGO
 		collision_mask = Camadas.JOGADOR | Camadas.MUNDO | Camadas.ABRIGO
 	var forma := RectangleShape2D.new()
-	forma.size = TAMANHO
+	forma.size = _tamanho()
 	var col := CollisionShape2D.new()
 	col.shape = forma
 	add_child(col)
 	body_entered.connect(_ao_entrar)
+
+
+## Tiro de inimigo é maior que o do jogador: precisa ser visto a tempo (legibilidade).
+func _tamanho() -> Vector2:
+	return TAMANHO if do_jogador else TAMANHO * 1.8
 
 
 func _physics_process(delta: float) -> void:
@@ -53,4 +58,4 @@ func _ao_entrar(corpo: Node2D) -> void:
 
 func _draw() -> void:
 	var cor := Color(0.95, 0.95, 0.8) if do_jogador else Color("#C8483A")
-	draw_rect(Rect2(-TAMANHO / 2.0, TAMANHO), cor)
+	draw_rect(Rect2(-_tamanho() / 2.0, _tamanho()), cor)

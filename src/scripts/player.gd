@@ -22,6 +22,7 @@ var estado: RefCounted
 var direcao := 1
 var ponto_retomada := Vector2.ZERO
 var _espera_porrada := 0.0
+var _estava_em_cobertura := false
 
 
 func _ready() -> void:
@@ -52,6 +53,11 @@ func _physics_process(delta: float) -> void:
 		and estado.exposto <= 0.0
 		and Input.is_action_pressed(Entrada.acao(indice, "cover"))
 	)
+	if estado.em_cobertura and not _estava_em_cobertura:
+		Registro.cobertura_entrou()
+	if estado.em_cobertura:
+		Registro.somar_cobertura(delta)
+	_estava_em_cobertura = estado.em_cobertura
 	velocity.x = 0.0 if estado.em_cobertura else eixo * VELOCIDADE
 
 	if not is_on_floor():
@@ -113,6 +119,7 @@ func _perto_de_abrigo() -> bool:
 ## `perfura` existe só para ter a mesma assinatura que inimigo e abrigo.
 func receber_dano(dano: float, tipo: String, _perfura: float = 0.0) -> void:
 	if estado.receber_dano(dano, tipo) and estado.vida <= 0.0:
+		Registro.registrar_morte(indice, global_position.x, tipo, estado.exposto > 0.0, str(estado.arma().dados.id))
 		_retomar()
 	queue_redraw()
 

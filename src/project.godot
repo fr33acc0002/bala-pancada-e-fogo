@@ -11,6 +11,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 Dados="*res://scripts/dados.gd"
 Entrada="*res://scripts/entrada.gd"
+Registro="*res://scripts/registro.gd"
 
 [display]
 

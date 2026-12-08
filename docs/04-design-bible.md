@@ -53,6 +53,7 @@ Cobertura **não é pilar**, é **situacional e subordinada ao ritmo** [pitch; A
 ## 4. Inimigos [C]
 - **3 tipos no protótipo**, cada um exigindo uma resposta diferente (ex.: um que pressiona de longe, um que avança, um blindado que pede a arma certa). Os papéis finais saem do P2.
 - Inimigo **telegrafa** o ataque antes de atirar (leitura justa); nada de dano sem aviso visual ou sonoro.
+- Inimigo **só ataca dentro da tela** (com folga): ataque de fora da tela não tem aviso legível. 👤✅ Achado por **verificação humana** (o Marcelo jogando, 2026-12-08: "morri, mas não vi disparo"): o chefe atirava de fora da tela. Tiros de inimigo são maiores que os do jogador, para serem vistos a tempo.
 - **Troca de paleta** gera variações baratas, mas inimigo de **papel** diferente muda de silhueta (style guide).
 - **Cobertura bilateral** (inimigos também usam abrigos) é hipótese a testar, não regra.
 

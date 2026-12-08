@@ -16,6 +16,35 @@
 | 5 | **Matadouro** | Linha de abate industrial; perigo: **máquinas e vapor em ciclo previsível**; **chefe:** açougueiro com porrada de área | **Mistura**: todas as armas e a bomba, mais **perigo de cenário cíclico** | **Cobertura bilateral**: inimigos também usam abrigos (se o P2 validar) | Domínio sob pressão | Alta | Combinar arma, abrigo e tempo do cenário |
 | 6 | **Mansão do chefão** | Salões e jardim; **confronto final** com chefe em **etapas**, cada uma pedindo arma ou abrigo diferente; **tempero** opcional (folclore ou ficção científica) só aqui ou no chefe | Chefe em etapas que **prova** tudo | Sem retomada dentro do confronto [C, a calibrar] | Poder e catarse | Mais alta (pico) | Nada novo: prova o que foi aprendido |
 
+## Detalhe da fase 1 (Rua do cortiço) [C]
+Alinhado ao esqueleto em [`src/`](../src/README.md) (`scripts/main.gd`; posições em x, em pixels, de uma fase de 4200 de largura). **Tudo é hipótese** até o P2; "a medir" = anotar no jogo frio.
+
+> **Tensão a decidir:** a linha 1 da matriz diz que a fase 1 **ensina só a pistola**. O **protótipo**, porém, precisa testar **3 armas e 3 tipos de inimigo** (ADR 0004, marco 1). Proposta: no P2 a fase 1 é um **banco de testes** (as 3 armas desde o início, trocando com A e S); no **jogo completo** a fase 1 é a de ensino e usa só a pistola e os dois primeiros trechos de inimigo. Os trechos 4 e 5 abaixo migram para a fase 2 (armas) e a fase 3 (abrigo).
+
+| Trecho | x (aprox.) | O que há | O que ensina | Emoção alvo | Funcionou se... (a medir) |
+| --- | --- | --- | --- | --- | --- |
+| 1. Abertura | 0 a 1000 | Só chão; **retomada** no início (x = 120) | Mover, pular, atirar; trocar de arma | Poder fácil; piada do contador desajeitado (texto de cenário, a escrever) | Atira na 1ª tentativa sem ler nada; ≤ poucos segundos até a 1ª ação correta |
+| 2. Pressão | 1000 a 1400 | Inimigo **pressão** (x = 1100): atira de longe, **telegrafa** em vermelho | Ler o aviso e reagir (andar, pular ou atirar primeiro) | Tensão curta | Morte aqui, se houver, se explica em uma frase ("levou o tiro que estava avisado") |
+| 3. Corpo a corpo | 1400 a 1700 | Inimigo **avança** (x = 1500): corre até o jogador e bate | **Porrada** como resposta barata, sem gastar munição; recuar atirando | Pressa e caos | A porrada é usada por escolha pelo menos uma vez |
+| 4. Abrigo e blindado | 1700 a 2400 | **Abrigo pequeno** (x = 1700) e inimigo **blindado** (x = 2200), que atira de longe e aguenta mais dano | **Abrigo como escolha** (cobertura situacional) e **arma certa**: a espingarda fura a blindagem, a pistola quase não | Esperteza | Usa o abrigo **por escolha** e troca de arma sem quebrar o ritmo |
+| 5. Combina | 2400 a 3000 | Outro inimigo **pressão** (x = 2600) em campo aberto | **Combinar** o que viu: arma, porrada e abrigo, sem muleta | Domínio leve | Resolve sem morrer ou aprende com a 1ª morte |
+| 6. Respiro e chegada | 3000 a 3300 | Trecho vazio; **abrigo grande** (x = 3300, 220 × 180) | Respirar; ver o abrigo grande e entender que é para o chefe | Expectativa | Reconhece o abrigo grande sem explicação |
+| 7. Chefe | 3300 a 4200 | **Chefe** (x = 3900): 3 tiros em leque, telegrafa; o abrigo grande o bloqueia | **Prova**: ler o padrão, usar o abrigo, sair para atirar (exposto) e voltar | Poder e catarse | Vence usando o abrigo **por escolha** e quer repetir |
+
+**Padrão do chefe (hipótese):** telegrafa 0,8 s, depois 3 tiros com 12° de abertura, e espera 2,5 s. O jogador em **cobertura** não toma dano de tiro; atirar de dentro o **expõe** por um instante (design bible §3). Chefe fica parado na versão do protótipo; mover o chefe é decisão do P2 (impede o "anda e para").
+
+**Falhas esperadas e como ficam legíveis** (design bible §1): tiro avisado (pressão, blindado); porrada do que avança; tiro do chefe fora do abrigo. Todas têm o **telegrafo em vermelho** antes do golpe.
+
+**Já coberto pelo esqueleto (2026-12-08):**
+- **Retomadas** em x = 1600 (depois do trecho 3) e x = 3000 (antes do chefe), além do início; passar de uma marca atualiza o ponto, e a morte volta à mais recente.
+- **Chefe em 3 etapas** (por vida restante, em `data/inimigos.json`): acima de 66%, 3 tiros em leque; de 66% a 33%, 5 tiros, mais rápido; abaixo de 33%, 5 tiros e **persegue** o jogador devagar. Há uma pausa ao trocar de etapa e uma barra de vida.
+- **Abrigo grande destrutível** (hipótese: quebra com 12 impactos), para forçar movimento (design bible §3).
+- **Registro para o P2**: tempo da fase, mortes (onde, por qual dano, se estava exposto, com qual arma) e uso da cobertura, gravados em `user://registro_p2.jsonl` (uma linha por partida).
+
+**Ainda não coberto:**
+- Nenhum texto de humor (a piada do contador) existe ainda; entra na fatia vertical (P4), não na caixa cinza.
+- Duração: o ADR 0004 pede **~5 a 10 min por fase** no jogo completo; no banco de testes o esperado é bem menos. **A medir** com o registro acima, não prometer.
+
 ## Curva de dificuldade (hipótese) [C]
 Introduz (1) → pratica (2) → combina com decisão (3) → prova sob pressão (4 e 5) → fecha (6). Cada fase tem dentro de si um **respiro** deliberado (trecho curto e leve antes do chefe), e a fase 4 alivia a 3 ao tirar o abrigo como único recurso. Dificuldade medida pela **1ª tentativa do Marcelo** (jogo frio), não pelo robô.
 
@@ -33,4 +62,6 @@ Introduz (1) → pratica (2) → combina com decisão (3) → prova sob pressão
 - [ ] Depois do P2: ajustar a fase 3 conforme o abrigo for usado por escolha ou não, e reescrever o que ele derrubar.
 - [ ] Nomear chefes e fases com nomes próprios (ADR 0003); checar no INPI/itch.io quando forem públicos.
 - [ ] Decidir câmera travada × livre (afeta fases 3 e 4).
+- [ ] Decidir o papel da fase 1: **banco de testes (3 armas, P2)** × **fase de ensino (só pistola)** no jogo completo; mover os trechos 4 e 5 para as fases 2 e 3.
+- [ ] Calibrar as etapas do chefe e a vida do abrigo grande no P2 (hoje são hipóteses).
 - [ ] Prazo do jogo completo (ADR 0004).

@@ -10,6 +10,8 @@ const Camadas = preload("res://scripts/camadas.gd")
 const LARGURA_FASE := 4200.0
 const CHAO_Y := 600.0
 const TELA := Vector2(1280, 720)
+const RETOMADAS := [1600.0, 3000.0]  # depois do trecho 3 e antes do chefe (matriz, fase 1)
+const VIDA_ABRIGO_CHEFE := 12.0       # hipótese: o chefe pode quebrar o abrigo grande (design bible §3)
 
 @export_range(1, 4) var n_jogadores := 1
 
@@ -21,6 +23,7 @@ var _mensagem := Label.new()
 
 
 func _ready() -> void:
+	Registro.iniciar()
 	_criar_corpo_estatico(Rect2(0, CHAO_Y, LARGURA_FASE, 40), Color(0.25, 0.25, 0.28))
 	_criar_corpo_estatico(Rect2(-40, 0, 40, CHAO_Y + 40), Color(0, 0, 0, 0))              # parede esquerda
 	_criar_corpo_estatico(Rect2(LARGURA_FASE, 0, 40, CHAO_Y + 40), Color(0, 0, 0, 0))     # parede direita
@@ -38,7 +41,9 @@ func _ready() -> void:
 	_criar_inimigo("avanca", 1500)
 	_criar_inimigo("blindado", 2200)
 	_criar_inimigo("pressao", 2600)
-	_criar_abrigo(Vector2(3300, CHAO_Y - 90), Vector2(220, 180))  # o abrigo grande do chefe
+	_criar_abrigo(Vector2(3300, CHAO_Y - 90), Vector2(220, 180), VIDA_ABRIGO_CHEFE)  # o abrigo grande do chefe
+	for x in RETOMADAS:
+		_marcar_retomada(x)
 	var chefe := _criar_inimigo("chefe", 3900)
 	chefe.morreu.connect(_ao_vencer)
 
@@ -63,6 +68,11 @@ func _process(_delta: float) -> void:
 			vivos += 1
 	if vivos > 0:
 		_camera.position = Vector2(clampf(soma / vivos, TELA.x / 2.0, LARGURA_FASE - TELA.x / 2.0), TELA.y / 2.0)
+	for j in _jogadores:
+		for x in RETOMADAS:
+			if j.global_position.x >= x and j.ponto_retomada.x < x:
+				j.ponto_retomada = Vector2(x, CHAO_Y - 40)
+				Registro.evento("retomada", {"jogador": j.indice, "x": int(x)})
 	for i in _jogadores.size():
 		var e: RefCounted = _jogadores[i].estado
 		var a: RefCounted = e.arma()
@@ -94,11 +104,20 @@ func _criar_corpo_estatico(area: Rect2, cor: Color) -> void:
 	add_child(corpo)
 
 
-func _criar_abrigo(posicao: Vector2, tamanho: Vector2) -> void:
+func _criar_abrigo(posicao: Vector2, tamanho: Vector2, vida: float = 0.0) -> void:
 	var a = CENA_ABRIGO.instantiate()
 	a.position = posicao
 	a.tamanho = tamanho
+	a.vida = vida
 	add_child(a)
+
+
+func _marcar_retomada(x: float) -> void:
+	var marca := ColorRect.new()
+	marca.size = Vector2(4, 120)
+	marca.position = Vector2(x, CHAO_Y - 120)
+	marca.color = Color(0.8, 0.8, 0.75, 0.5)
+	add_child(marca)
 
 
 func _criar_inimigo(tipo: String, x: float) -> Node:
@@ -124,4 +143,6 @@ func _ao_vencer(_inimigo: Node) -> void:
 
 func _encerrar(texto: String) -> void:
 	terminou = true
-	_mensagem.text = texto
+	Registro.evento("fim", {"motivo": texto})
+	var caminho := Registro.salvar(texto)
+	_mensagem.text = "%s\n%s\nRegistro: %s" % [texto, Registro.resumo(), caminho]

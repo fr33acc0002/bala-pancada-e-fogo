@@ -29,5 +29,16 @@ Setas andam · **Z** pula · **X** atira · **C** porrada · **↓** cobertura (
 - **Abrigo:** o tiro de inimigo colide fisicamente com ele; o do jogador não.
 - **Todos os números** (JSON e constantes) são hipóteses: calibrar um por vez, com registro.
 
+## Achados dos testes do Marcelo
+- 2026-12-08 · 👤✅ **Verificação humana (Marcelo jogando):** "morri, mas não vi disparo do inimigo".
+  - 🐛 **Causa provável:** o chefe (alcance 1200) telegrafava e atirava **de fora da tela**, sem aviso legível. Pressão (alcance 700) também passava da borda.
+  - 🔧 **Correção:** inimigo só ataca dentro da tela; tiro de inimigo 1,8x maior.
+  - 🤖❌ **O teste automático não pegou:** o teste de fumaça só confere regras e dados, não o que o jogador **vê**. Só jogar revelou. Depois da correção entrou um teste para a regra, mas a **legibilidade continua dependendo de olho humano**.
+  - 🔁 Segunda rodada, também do Marcelo: "tudo ok" 🎮👍.
+
+## Já tem além do básico
+- **Retomadas** em x = 1600 e 3000; **chefe em 3 etapas** (dados em JSON, pausa ao trocar, barra de vida); **abrigo grande destrutível**.
+- **Registro do P2** (autoload `Registro`): tempo, mortes (onde, dano, exposto, arma) e cobertura, em `user://registro_p2.jsonl` (no Linux: `~/.local/share/godot/app_userdata/bala-pancada-e-fogo (protótipo)/`). O caminho aparece na tela ao fim da fase.
+
 ## Ainda falta (próximos blocos do roteiro)
-Chefe com padrão próprio (hoje é o mesmo inimigo com mais vida e 3 tiros), bomba (opcional), câmera travada × livre, telegrafia mais visível, export web (nos presets, **incluir `*.json` no filtro de recursos** se o `load()` falhar no navegador), e o registro por tentativa do P2.
+Bomba (opcional), câmera travada × livre, telegrafia mais visível, export web (nos presets, **incluir `*.json` no filtro de recursos** se o `load()` falhar no navegador), e o registro por tentativa do P2.
