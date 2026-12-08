@@ -1,0 +1,12 @@
+{
+  "_aviso": "Números são HIPÓTESES (P2). Bomba: consumível limitado, arremessada, explode por pavio ou ao tocar inimigo. 'dano' vale para inimigo (ignora blindagem), 'dano_abrigo' para abrigo destrutível, 'dano_jogador' para quem estiver no raio (inclui quem arremessou; atravessa a cobertura).",
+  "nome": "Bomba",
+  "municao": 3,
+  "raio": 150,
+  "dano": 4.0,
+  "dano_abrigo": 6.0,
+  "dano_jogador": 1.0,
+  "pavio": 1.2,
+  "velocidade": [420, -380],
+  "recarga": 0.6
+}

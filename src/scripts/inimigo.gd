@@ -7,6 +7,8 @@ const Camadas = preload("res://scripts/camadas.gd")
 const CENA_PROJETIL = preload("res://scenes/projetil.tscn")
 const GRAVIDADE := 1800.0
 const PAUSA_ENTRE_ETAPAS := 1.0
+const COR_AMEACA := Color("#C8483A")  # vermelho = ameaça (style guide)
+const ALCANCE_AVISO := 700.0          # comprimento máximo das linhas de mira do telégrafo
 
 signal morreu(inimigo: Node)
 
@@ -19,6 +21,8 @@ var _tamanho := Vector2(30, 46)
 var _fase := "ocioso"  # ocioso -> telegrafando -> ocioso
 var _tempo := 0.0
 var _etapa := 0
+var _tempo_telegrafia := 0.0  # duração total do telégrafo em curso (para o progresso)
+var _lado_ataque := 1.0       # lado fixado ao começar a telegrafar: o aviso e o tiro coincidem
 
 
 func _ready() -> void:
@@ -84,15 +88,16 @@ func _physics_process(delta: float) -> void:
 				if _tempo <= 0.0 and absf(dx) <= alcance and _na_tela():
 					_fase = "telegrafando"
 					_tempo = _num("telegrafia")
-					queue_redraw()
+					_tempo_telegrafia = maxf(_tempo, 0.01)
+					_lado_ataque = lado if lado != 0.0 else 1.0
 			"telegrafando":
 				_tempo -= delta
 				if _tempo <= 0.0:
-					_atacar(alvo, lado)
+					_atacar(alvo, _lado_ataque)
 					_fase = "ocioso"
 					_tempo = _num("cadencia")
-					queue_redraw()
 	move_and_slide()
+	queue_redraw()
 
 
 ## Ao mudar de etapa o chefe dá uma pausa (leitura justa do novo padrão).
@@ -152,9 +157,49 @@ func _jogador_mais_proximo() -> Node2D:
 	return melhor
 
 
+## 0 a 1: quanto do telégrafo já passou (0 fora dele).
+func _progresso_telegrafo() -> float:
+	if _fase != "telegrafando":
+		return 0.0
+	return clampf(1.0 - _tempo / _tempo_telegrafia, 0.0, 1.0)
+
+
+## Telégrafo legível (design bible §4): corpo pisca cada vez mais rápido, "!" acima da cabeça e
+## o que vai acontecer desenhado antes: linhas de mira (tiro) ou a zona do golpe (corpo a corpo).
+func _desenhar_telegrafo(p: float) -> void:
+	var lado := _lado_ataque
+	var origem := Vector2(lado * _tamanho.x / 2.0, -_tamanho.y * 0.25)
+	var alfa := lerpf(0.25, 0.9, p)
+	if dados.ataque == "corpo":
+		var alc := float(dados.alcance_ataque) + 20.0
+		var zona := Rect2(Vector2(0.0 if lado > 0.0 else -alc, -_tamanho.y / 2.0), Vector2(alc, _tamanho.y))
+		draw_rect(zona, Color(COR_AMEACA, 0.15))
+		draw_rect(Rect2(zona.position, Vector2(zona.size.x * p, zona.size.y)), Color(COR_AMEACA, 0.5))
+	else:
+		var n := int(_num("tiros"))
+		var disp := _num("dispersao_graus")
+		var comp := minf(float(dados.alcance_ataque), ALCANCE_AVISO)
+		for i in n:
+			var ang := 0.0
+			if n > 1:
+				ang = deg_to_rad(lerpf(-disp, disp, float(i) / float(n - 1)))
+			var fim := origem + Vector2(lado, 0).rotated(ang) * comp
+			draw_line(origem, fim, Color(COR_AMEACA, alfa), 1.0 + 2.0 * p)
+	# "!" acima da cabeça (e acima da barra de vida do chefe).
+	var topo := -_tamanho.y / 2.0 - (34.0 if dados.has("etapas") else 20.0)
+	draw_rect(Rect2(-3, topo, 6, 12), COR_AMEACA)
+	draw_rect(Rect2(-3, topo + 15, 6, 5), COR_AMEACA)
+
+
 func _draw() -> void:
-	# Vermelho = ameaça (style guide): o corpo "pisca" enquanto telegrafa o ataque.
-	var cor := Color("#C8483A") if _fase == "telegrafando" else Color(0.45, 0.45, 0.5)
+	var p := _progresso_telegrafo()
+	var cor := Color(0.45, 0.45, 0.5)
+	if _fase == "telegrafando":
+		# Pisca: a frequência sobe de 4 a 14 Hz até o disparo; no fim fica vermelho fixo.
+		var hz := lerpf(4.0, 14.0, p)
+		var aceso := p > 0.85 or fmod(Time.get_ticks_msec() / 1000.0 * hz, 1.0) < 0.5
+		cor = COR_AMEACA if aceso else Color(0.7, 0.4, 0.38)
+		_desenhar_telegrafo(p)
 	draw_rect(Rect2(-_tamanho / 2.0, _tamanho), cor)
 	if dados.has("etapas"):  # barra de vida só para quem tem etapas (o chefe)
 		var topo := -_tamanho.y / 2.0 - 14.0

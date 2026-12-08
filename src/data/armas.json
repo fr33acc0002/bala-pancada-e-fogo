@@ -1,13 +1,13 @@
 {
   "_aviso": "Todos os números são HIPÓTESES a calibrar no P2 (design bible §2). Um parâmetro por vez, com registro.",
   "armas": [
-    {"id": "pistola", "nome": "Pistola", "papel": "precisão em alvo isolado", "fraqueza": "grupo e blindagem",
+    {"id": "pistola", "nome": "Calibre Pequeno", "papel": "precisão em alvo isolado", "fraqueza": "grupo e blindagem",
      "dano": 1.0, "cadencia": 0.25, "municao": 12, "recarga": 0.9, "velocidade_proj": 900, "alcance": 900,
      "tiros_por_disparo": 1, "dispersao_graus": 0, "perfura": 0.0},
-    {"id": "espingarda", "nome": "Espingarda", "papel": "curta distância, derruba grupo e fura blindagem", "fraqueza": "inútil de longe, poucas cargas",
+    {"id": "espingarda", "nome": "Cano Duplo", "papel": "curta distância, derruba grupo e fura blindagem", "fraqueza": "inútil de longe, poucas cargas",
      "dano": 1.0, "cadencia": 0.8, "municao": 4, "recarga": 1.4, "velocidade_proj": 800, "alcance": 350,
      "tiros_por_disparo": 6, "dispersao_graus": 14, "perfura": 0.5},
-    {"id": "submetralhadora", "nome": "Submetralhadora", "papel": "cadência alta para pressionar", "fraqueza": "gasta munição rápido, imprecisa",
+    {"id": "submetralhadora", "nome": "Rajada de Balancete", "papel": "cadência alta para pressionar", "fraqueza": "gasta munição rápido, imprecisa",
      "dano": 0.5, "cadencia": 0.08, "municao": 30, "recarga": 1.6, "velocidade_proj": 850, "alcance": 700,
      "tiros_por_disparo": 1, "dispersao_graus": 6, "perfura": 0.0}
   ]

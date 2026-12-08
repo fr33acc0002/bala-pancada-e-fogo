@@ -11,7 +11,7 @@ $GODOT --headless --path src -s res://tools/smoke_test.gd   # teste de fumaça (
 ```
 
 ## Controles (P0 = teclado; P1 = controle 0, provisório)
-Setas andam · **Z** pula · **X** atira · **C** porrada · **↓** cobertura (perto do abrigo) · **A / S** troca de arma. Controle: eixo/D-pad, A pula, X atira, B porrada, Y cobertura, ombros trocam arma. `n_jogadores` (1 a 4) no `Main`.
+Setas andam · **Z** pula · **X** atira · **C** porrada · **V** bomba · **↓** cobertura (variante por botão) · **F1** alterna cobertura automática × botão · **A / S** troca de arma. Controle: eixo/D-pad, A pula, X atira, B porrada, gatilho direito bomba, Y cobertura, ombros trocam arma. `n_jogadores` (1 a 4) no `Main`.
 
 ## Como está organizado
 | Arquivo | Papel |
@@ -25,7 +25,8 @@ Setas andam · **Z** pula · **X** atira · **C** porrada · **↓** cobertura (
 
 ## Decisões embutidas (a validar)
 - **Entrada:** P0 = teclado e P1 = controle 0 é a hipótese mais simples. O spike 01 (Q2) decide se basta ou se vira mapa `device → jogador`; só `entrada.gd` muda.
-- **Cobertura:** por botão, perto do abrigo, parado e **imune só a tiro** (porrada e explosão atravessam). Atirar de dentro **expõe** por um instante. Se o P2 mostrar que ninguém a usa por escolha, trocar por automática (ADR 0004).
+- **Cobertura:** **automática por padrão** (parado perto do abrigo; andar ou pular sai) e por botão com **F1** (decisão de 2026-12-08, para comparar no P2). **Imune só a tiro** (porrada e explosão atravessam); atirar de dentro **expõe** por um instante. A variante vai para o registro como evento `variante_cobertura`.
+- **Câmera:** rolagem livre; quando todos os jogadores vivos passam de x = 3000, **trava na arena do chefe** (parede invisível à esquerda; evento `camera_travada`).
 - **Abrigo:** o tiro de inimigo colide fisicamente com ele; o do jogador não.
 - **Todos os números** (JSON e constantes) são hipóteses: calibrar um por vez, com registro.
 
@@ -38,7 +39,13 @@ Setas andam · **Z** pula · **X** atira · **C** porrada · **↓** cobertura (
 
 ## Já tem além do básico
 - **Retomadas** em x = 1600 e 3000; **chefe em 3 etapas** (dados em JSON, pausa ao trocar, barra de vida); **abrigo grande destrutível**.
-- **Registro do P2** (autoload `Registro`): tempo, mortes (onde, dano, exposto, arma) e cobertura, em `user://registro_p2.jsonl` (no Linux: `~/.local/share/godot/app_userdata/bala-pancada-e-fogo (protótipo)/`). O caminho aparece na tela ao fim da fase.
+- **Registro do P2** (autoload `Registro`): tempo, mortes (onde, dano, exposto, arma) e cobertura, **mais por tentativa**: `partida_na_sessao` (1 = 1ª), `resultado` (vitória/derrota), `marcos` (tempo da 1ª vez de tiro, porrada, troca de arma e cobertura), `reiniciou_apos` (segundos até apertar Enter de novo: mede o "mais uma") e `cobertura_automatica`, em `user://registro_p2.jsonl` (no Linux: `~/.local/share/godot/app_userdata/bala-pancada-e-fogo (protótipo)/`). O caminho aparece na tela ao fim da fase.
+
+## Telégrafo (design bible §4)
+Antes de atacar o inimigo: pisca cada vez mais rápido (4 a 14 Hz, vermelho fixo no fim), mostra um "!" acima da cabeça e **desenha o ataque**: linhas de mira (uma por tiro, mais grossas e opacas até o disparo) ou a zona do golpe que enche (corpo a corpo). O lado é fixado ao começar a telegrafar, então o aviso e o tiro coincidem. O que o `SMOKE OK` cobre é só o progresso do telégrafo; **como aparece na tela só se confere jogando**.
+
+## Bomba (feita em 2026-12-08, sobrou tempo)
+3 por jogador, arremessada em arco (**V**), quica e explode por pavio (1,2 s) ou ao tocar um inimigo. Raio 150: fere inimigos (4, **ignora blindagem**), quebra abrigo destrutível (6) e **fere jogadores no raio, inclusive quem arremessou** (1; atravessa a cobertura). Nos 0,5 s finais o raio aparece em vermelho. Números em `data/bomba.json`. Arremessar de dentro da cobertura expõe. Não é "arma" do arsenal: não gasta munição de arma nem troca com A/S. Não há recarga de bombas na fase (sem coletável ainda).
 
 ## Ainda falta (próximos blocos do roteiro)
-Bomba (opcional), câmera travada × livre, telegrafia mais visível, export web (nos presets, **incluir `*.json` no filtro de recursos** se o `load()` falhar no navegador), e o registro por tentativa do P2.
+Export web (nos presets, **incluir `*.json` no filtro de recursos** se o `load()` falhar no navegador).

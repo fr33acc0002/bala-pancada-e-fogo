@@ -4,7 +4,7 @@ extends Node
 ## O spike 01 (pergunta Q2) decide se isso basta; se os IDs de device se mostrarem instáveis,
 ## trocar por um mapa device -> jogador feito ao entrar (ver docs/spike-01-godot.md, Passo 2).
 
-const ACOES := ["left", "right", "jump", "fire", "melee", "cover", "next_weapon", "prev_weapon"]
+const ACOES := ["left", "right", "jump", "fire", "melee", "bomb", "cover", "next_weapon", "prev_weapon"]
 
 
 func acao(indice: int, nome: String) -> StringName:
@@ -32,6 +32,7 @@ func _mapa_teclado() -> Dictionary:
 		"jump": [_tecla(KEY_Z)],
 		"fire": [_tecla(KEY_X)],
 		"melee": [_tecla(KEY_C)],
+		"bomb": [_tecla(KEY_V)],
 		"cover": [_tecla(KEY_DOWN)],
 		"next_weapon": [_tecla(KEY_S)],
 		"prev_weapon": [_tecla(KEY_A)],
@@ -45,6 +46,7 @@ func _mapa_controle(device: int) -> Dictionary:
 		"jump": [_botao(device, JOY_BUTTON_A)],
 		"fire": [_botao(device, JOY_BUTTON_X)],
 		"melee": [_botao(device, JOY_BUTTON_B)],
+		"bomb": [_eixo(device, JOY_AXIS_TRIGGER_RIGHT, 1.0)],
 		"cover": [_botao(device, JOY_BUTTON_Y)],
 		"next_weapon": [_botao(device, JOY_BUTTON_RIGHT_SHOULDER)],
 		"prev_weapon": [_botao(device, JOY_BUTTON_LEFT_SHOULDER)],

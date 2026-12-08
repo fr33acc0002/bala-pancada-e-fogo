@@ -5,6 +5,7 @@ extends CharacterBody2D
 const Camadas = preload("res://scripts/camadas.gd")
 const EstadoJogador = preload("res://scripts/jogador_estado.gd")
 const CENA_PROJETIL = preload("res://scenes/projetil.tscn")
+const CENA_BOMBA = preload("res://scenes/bomba.tscn")
 
 signal sem_tentativas(indice: int)
 
@@ -22,6 +23,7 @@ var estado: RefCounted
 var direcao := 1
 var ponto_retomada := Vector2.ZERO
 var _espera_porrada := 0.0
+var _espera_bomba := 0.0
 var _estava_em_cobertura := false
 
 
@@ -34,25 +36,25 @@ func _ready() -> void:
 	var col := CollisionShape2D.new()
 	col.shape = forma
 	add_child(col)
-	estado = EstadoJogador.new(indice, Dados.armas)
+	estado = EstadoJogador.new(indice, Dados.armas, Dados.bomba)
 	ponto_retomada = global_position
 
 
 func _physics_process(delta: float) -> void:
 	estado.atualizar(delta)
 	_espera_porrada = maxf(0.0, _espera_porrada - delta)
+	_espera_bomba = maxf(0.0, _espera_bomba - delta)
 
 	var eixo := Input.get_axis(Entrada.acao(indice, "left"), Entrada.acao(indice, "right"))
 	if eixo != 0.0:
 		direcao = 1 if eixo > 0.0 else -1
 
-	# Cobertura: situacional (perto de um abrigo, segurando "cover"); parado enquanto dura.
-	estado.em_cobertura = (
-		_perto_de_abrigo()
-		and is_on_floor()
-		and estado.exposto <= 0.0
-		and Input.is_action_pressed(Entrada.acao(indice, "cover"))
-	)
+	# Cobertura: situacional (perto de um abrigo); parado enquanto dura. Automática (parado)
+	# ou por botão ("cover" segurado), conforme EstadoJogador.cobertura_automatica.
+	var parado := eixo == 0.0 and not Input.is_action_just_pressed(Entrada.acao(indice, "jump"))
+	estado.em_cobertura = EstadoJogador.deve_cobrir(
+		EstadoJogador.cobertura_automatica, _perto_de_abrigo(), is_on_floor(), estado.exposto,
+		parado, Input.is_action_pressed(Entrada.acao(indice, "cover")))
 	if estado.em_cobertura and not _estava_em_cobertura:
 		Registro.cobertura_entrou()
 	if estado.em_cobertura:
@@ -67,12 +69,16 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed(Entrada.acao(indice, "next_weapon")):
 		estado.trocar_arma(1)
+		Registro.marco("troca_arma")
 	if Input.is_action_just_pressed(Entrada.acao(indice, "prev_weapon")):
 		estado.trocar_arma(-1)
+		Registro.marco("troca_arma")
 	if Input.is_action_pressed(Entrada.acao(indice, "fire")):
 		_atirar()
 	if Input.is_action_just_pressed(Entrada.acao(indice, "melee")):
 		_porrada()
+	if Input.is_action_just_pressed(Entrada.acao(indice, "bomb")):
+		_arremessar_bomba()
 
 	move_and_slide()
 	queue_redraw()
@@ -82,6 +88,7 @@ func _atirar() -> void:
 	var arma: RefCounted = estado.arma()
 	if not arma.atirar():
 		return
+	Registro.marco("tiro")
 	if estado.em_cobertura:
 		estado.expor(TEMPO_EXPOSTO)  # atirar de dentro da cobertura expõe (ADR 0002)
 	var d: Dictionary = arma.dados
@@ -98,10 +105,23 @@ func _atirar() -> void:
 		get_parent().add_child(p)
 
 
+func _arremessar_bomba() -> void:
+	if _espera_bomba > 0.0 or not estado.usar_bomba():
+		return
+	_espera_bomba = float(Dados.bomba.recarga)
+	Registro.marco("bomba")
+	if estado.em_cobertura:
+		estado.expor(TEMPO_EXPOSTO)  # arremessar de dentro da cobertura também expõe
+	var b = CENA_BOMBA.instantiate()
+	b.configurar(global_position + Vector2(direcao * 20, -20), float(direcao), velocity.x, Dados.bomba)
+	get_parent().add_child(b)
+
+
 func _porrada() -> void:
 	if _espera_porrada > 0.0:
 		return
 	_espera_porrada = RECARGA_PORRADA
+	Registro.marco("porrada")
 	for e in get_tree().get_nodes_in_group("inimigos"):
 		var dx: float = e.global_position.x - global_position.x
 		var dy: float = e.global_position.y - global_position.y

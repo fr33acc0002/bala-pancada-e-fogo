@@ -1,14 +1,16 @@
 extends Node
-## Autoload `Dados`: carrega armas e inimigos de JSON (dados fora do código, ADR 0001).
+## Autoload `Dados`: carrega armas, inimigos e bomba de JSON (dados fora do código, ADR 0001).
 ## Todos os números dos JSON são hipóteses a calibrar no P2.
 
 var armas: Array = []
 var inimigos: Dictionary = {}
+var bomba: Dictionary = {}
 
 
 func _ready() -> void:
 	armas = _ler("res://data/armas.json").get("armas", [])
 	inimigos = _ler("res://data/inimigos.json").get("tipos", {})
+	bomba = _ler("res://data/bomba.json")
 
 
 func _ler(caminho: String) -> Dictionary:

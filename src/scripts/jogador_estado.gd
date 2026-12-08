@@ -8,18 +8,24 @@ const VIDA_MAX := 3.0
 const TENTATIVAS_INICIAIS := 3  # inclui a atual
 const INVENCIBILIDADE := 0.6    # só evita dano duplo no mesmo golpe
 
+## Variante da cobertura (decisão de 2026-12-08, design bible §3): começa AUTOMÁTICA (parado
+## perto do abrigo) e pode alternar para BOTÃO (segurar "cover") com F1, para comparar no P2.
+static var cobertura_automatica := true
+
 var indice: int
 var vida := VIDA_MAX
 var tentativas := TENTATIVAS_INICIAIS
 var armas: Array = []
 var arma_atual := 0
+var bombas := 0
 var em_cobertura := false
 var exposto := 0.0  # > 0: saiu da cobertura para atirar
 var _invencivel := 0.0
 
 
-func _init(i: int, dados_armas: Array) -> void:
+func _init(i: int, dados_armas: Array, dados_bomba: Dictionary = {}) -> void:
 	indice = i
+	bombas = int(dados_bomba.get("municao", 0))
 	for d in dados_armas:
 		armas.append(ArmaEstado.new(d))
 
@@ -37,6 +43,21 @@ func arma() -> RefCounted:
 
 func trocar_arma(passo: int) -> void:
 	arma_atual = posmod(arma_atual + passo, armas.size())
+
+
+## Regra de entrada em cobertura. `parado`: sem andar nem pular; `botao`: "cover" segurado.
+static func deve_cobrir(automatica: bool, perto: bool, no_chao: bool, exposto_s: float, parado: bool, botao: bool) -> bool:
+	if not (perto and no_chao and exposto_s <= 0.0):
+		return false
+	return parado if automatica else botao
+
+
+## Gasta uma bomba. Devolve false se não há (a recarga da mão fica com o jogador).
+func usar_bomba() -> bool:
+	if bombas <= 0:
+		return false
+	bombas -= 1
+	return true
 
 
 func expor(tempo: float) -> void:
