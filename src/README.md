@@ -48,4 +48,12 @@ Antes de atacar o inimigo: pisca cada vez mais rápido (4 a 14 Hz, vermelho fixo
 3 por jogador, arremessada em arco (**V**), quica e explode por pavio (1,2 s) ou ao tocar um inimigo. Raio 150: fere inimigos (4, **ignora blindagem**), quebra abrigo destrutível (6) e **fere jogadores no raio, inclusive quem arremessou** (1; atravessa a cobertura). Nos 0,5 s finais o raio aparece em vermelho. Números em `data/bomba.json`. Arremessar de dentro da cobertura expõe. Não é "arma" do arsenal: não gasta munição de arma nem troca com A/S. Não há recarga de bombas na fase (sem coletável ainda).
 
 ## Ainda falta (próximos blocos do roteiro)
-Export web (nos presets, **incluir `*.json` no filtro de recursos** se o `load()` falhar no navegador).
+Coletável de bomba (opcional; a bomba fica).
+
+## Export web (feito em 2026-12-08)
+Preset **Web** em `src/export_presets.cfg` (single-thread, sem extensões, `include_filter="*.json"`, `tools/*` excluído). Gerar e testar:
+```
+$GODOT --headless --path src --export-release Web ../build/web/index.html
+cd build/web && python3 -m http.server 8060     # abrir http://localhost:8060
+```
+👤✅ **Verificação humana:** o Marcelo abriu no navegador e "tudo ok" (carrega e joga). Áudio e controle na web não foram checados à parte. `build/` não é versionado.

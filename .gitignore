@@ -10,3 +10,6 @@ docs/metodo.md
 .godot/
 *.translation
 export_presets.cfg.bak
+
+# Saída do export web
+build/

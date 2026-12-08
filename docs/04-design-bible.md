@@ -37,7 +37,7 @@ Pilar 1: **arma certa na hora certa** [M]. Regra de ouro [C]: **toda arma tem pa
 | Submetralhadora (*Rajada de Balancete*) | Cadência alta para pressionar | Gasta munição rápido; imprecisa | Gerir munição |
 
 - **Nomes [M] 2026-12-08 (provisórios, aceitos):** armas *Calibre Pequeno*, *Cano Duplo*, *Rajada de Balancete*; inimigos *Capanga* (avança, porrada), *Atirador de Esquina* (tiro avisado, pressão), *Blindado de Cofre* (aguenta mais, atira de longe); chefe da fase 1 *Capanga-Mor*. Trocar um nome é só editar o JSON de dados.
-- **Bomba:** consumível limitado, área de efeito; serve contra abrigo inimigo e grupo parado [C]. **Entrou no protótipo** (2026-12-08, sobrou tempo): 3 por jogador, raio e dano em `data/bomba.json`, fere o próprio jogador no raio; a calibrar no P2. Se atrapalhar a leitura do teste do abrigo, cortar (régua do ADR 0004).
+- **Bomba:** consumível limitado, área de efeito; serve contra abrigo inimigo e grupo parado [C]. **Entrou no protótipo** (2026-12-08, sobrou tempo): 3 por jogador, raio e dano em `data/bomba.json`, fere o próprio jogador no raio; 👤 jogada pelo Marcelo em 2026-12-08: "ficou boa" (sensação aprovada; números seguem a calibrar no P2). Se atrapalhar a leitura do teste do abrigo, cortar (régua do ADR 0004).
 - **Porrada:** ataque curto, sem munição, para quando o jogador fica sem tiro; **não** é arma principal (o jogo é run and gun) [C].
 
 ## 3. Abrigo e cobertura
