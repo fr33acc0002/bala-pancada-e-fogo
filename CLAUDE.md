@@ -12,7 +12,7 @@ Este arquivo orienta o Claude Code (claude.ai/code) ao trabalhar neste repositó
 ## Onde está cada coisa
 
 - `docs/adr/`: decisões (0001 engine, 0002 eixo, 0003 direitos e arte por IA, 0004 escopo e corte). Índice em `docs/adr/README.md`.
-- `docs/02-glossario.md`, `03-style-guide.md`, `04-design-bible.md`: **rascunhos [C]** (2026-12-08), a confirmar. Usar só os termos do glossário; números do design bible são hipóteses a calibrar no P2. Falta o `05-matriz-de-conteudo.md` (depois do P2).
+- `docs/02-glossario.md`, `03-style-guide.md`, `04-design-bible.md`: **rascunhos [C]** (2026-12-08), a confirmar. Usar só os termos do glossário; números do design bible são hipóteses a calibrar no P2. `05-matriz-de-conteudo.md` (6 fases) também é rascunho [C]; só a fase 1 é testada no P2.
 - `docs/spike-01-godot.md`: roteiro do spike de 2 h no Godot (não executado).
 - `docs/pedidos/`: registro de geração de cada ativo de arte.
 - `tools/art/gen_spike.py` e `assets/spike/`: arte procedural do spike (Pillow).

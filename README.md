@@ -16,7 +16,7 @@ Segue o método de `docs/metodo.md` (8 etapas com portões). Regra do método: *
 | `tools/art/gen_spike.py`, `assets/spike/`, `docs/pedidos/arte-spike-01.md` | spike de arte procedural (caminho 1 do ADR 0003): sprites por código, registro de geração |
 | `docs/adr/` | decisões; ver `docs/adr/README.md` |
 | `docs/02-glossario.md`, `03-style-guide.md`, `04-design-bible.md` | **rascunhos [C]** de 2026-12-08, a confirmar pelo Marcelo (o style guide só vale depois do P2) |
-| `docs/05-matriz-de-conteudo.md` | **ainda não criado** (depois do núcleo cinza, P2) |
+| `docs/05-matriz-de-conteudo.md` | **rascunho [C]** de 2026-12-08 (as 6 fases); só a fase 1 é testada no P2, o resto é hipótese |
 | `docs/playtests/`, `docs/criticas/`, `docs/pedidos/` | vazias |
 | `src/`, `test/` | vazias (o projeto Godot ainda não foi criado; ver spike no ADR 0001) |
 
