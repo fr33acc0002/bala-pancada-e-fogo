@@ -1,6 +1,6 @@
 # bala-pancada-e-fogo (nome provisório)
 
-Run and gun 2D de rolagem lateral, em desenvolvimento, em **Godot 4 (GDScript)** (ADR 0001). Tema, arte, tom, jogadores e prazo do 1º marco já respondidos (ver `docs/00-pitch.md`); faltam o eixo de diferenciação, o verbo principal e o nome.
+Run and gun 2D de rolagem lateral, em desenvolvimento, em **Godot 4 (GDScript)** (ADR 0001). Tema, arte, tom, jogadores e prazo do 1º marco já respondidos (ver `docs/00-pitch.md`); o eixo (ADR 0002) está aceito a validar no P2; o nome segue provisório.
 
 Segue o método de `docs/metodo.md` (8 etapas com portões). Regra do método: **nada de nível 2 sem `00`, `02`, `03` e `04` escritos.**
 
@@ -15,7 +15,8 @@ Segue o método de `docs/metodo.md` (8 etapas com portões). Regra do método: *
 | `docs/termos-ferramentas-ia.md` | comparação dos termos de uso comercial das ferramentas de IA (para o ADR 0003) |
 | `tools/art/gen_spike.py`, `assets/spike/`, `docs/pedidos/arte-spike-01.md` | spike de arte procedural (caminho 1 do ADR 0003): sprites por código, registro de geração |
 | `docs/adr/` | decisões; ver `docs/adr/README.md` |
-| `docs/02-glossario.md`, `03-style-guide.md`, `04-design-bible.md`, `05-matriz-de-conteudo.md` | **ainda não criados** (só depois do pitch e do núcleo cinza) |
+| `docs/02-glossario.md`, `03-style-guide.md`, `04-design-bible.md` | **rascunhos [C]** de 2026-12-08, a confirmar pelo Marcelo (o style guide só vale depois do P2) |
+| `docs/05-matriz-de-conteudo.md` | **ainda não criado** (depois do núcleo cinza, P2) |
 | `docs/playtests/`, `docs/criticas/`, `docs/pedidos/` | vazias |
 | `src/`, `test/` | vazias (o projeto Godot ainda não foi criado; ver spike no ADR 0001) |
 

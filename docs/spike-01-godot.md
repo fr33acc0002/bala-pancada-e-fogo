@@ -1,6 +1,6 @@
 # Spike 01: Godot 4, retângulo com cobertura, 2 controles, export web
 
-**Origem:** pendência do [ADR 0001](adr/0001-plataforma-e-engine.md) · **Tempo máximo:** 2 horas (cronometrar) · **Status:** roteiro, ainda não executado
+**Origem:** pendência do [ADR 0001](adr/0001-plataforma-e-engine.md) · **Tempo máximo:** 2 horas (cronometrar; os passos somam 130 min com a preparação, então o Passo 3 é o primeiro a cortar se estourar) · **Status:** roteiro, ainda não executado
 **Objetivo:** responder **sim ou não** a 5 perguntas que o ADR deixou em aberto, com o mínimo de código. **Não é o protótipo** (esse é o P2 do ADR 0002, 1 semana) e **nada deste spike vira o jogo**: o projeto é descartável.
 
 > **Aviso de rigor:** os nomes de nós e configurações abaixo (`CharacterBody2D`, `Input Map`, `Export`) vêm do **meu conhecimento geral do Godot 4, não de leitura da documentação nesta sessão**. Em cada passo, se algo não existir ou tiver outro nome, **anote na seção Resultados** e consulte a doc da versão instalada. Registre a **versão exata** do Godot usada.
@@ -24,7 +24,7 @@
 ## Preparação (10 min)
 0. **Instalar tudo no disco externo** (decisão do Marcelo): o disco principal tem ~17 GB livres. Usar `/media/marcelo/623CCDB03CCD7F91/zArmazenamento/godot/` para o editor e os export templates, e criar o projeto do spike aí também.
 1. Baixar a **versão estável mais recente do Godot 4** (não a versão .NET/C#; vamos usar GDScript). Anotar a versão.
-2. Instalar também os **modelos de exportação (export templates)** da mesma versão (precisam bater com o editor).
+2. Instalar também os **modelos de exportação (export templates)** da mesma versão (precisam bater com o editor). **Ainda não instalados** (2026-12-08). O diretório `godot/4.7.2/` tem o arquivo `_sc_` (modo autocontido), então os templates devem ir para `editor_data/` ali, no disco externo, e não para `~/.local/share/godot` no disco principal; conferir em Editor > Gerenciar modelos de exportação.
 3. Criar um projeto novo **fora do repositório** (ex.: `/media/marcelo/623CCDB03CCD7F91/zArmazenamento/godot/spike-godot-01/`) com o renderizador **Compatibility** (é o único com suporte web, ADR 0001).
 4. Ter à mão: 1 controle USB (ou 2), teclado, Chromium/Chrome e Firefox.
 
@@ -37,14 +37,14 @@
 
 ### Passo 2: dois jogadores, dois dispositivos (25 min) → Q2
 - [ ] No **Mapa de Entrada (Input Map)**, criar ações separadas: `p1_left/right/jump/fire/cover` e `p2_left/right/jump/fire/cover`.
-- [ ] Atribuir **P1 = teclado** (ex.: setas + teclas) e **P2 = controle 1** (ou controle 2). Em cada evento de entrada, definir o **dispositivo** (o Godot 4 permite fixar o `device` do evento; *verificar no editor*).
+- [ ] Atribuir **P1 = teclado** (ex.: setas + teclas) e **P2 = controle 1** (ou controle 2). Em cada evento de entrada, tentar fixar o **dispositivo** no editor (*verificar na doc 4.7*). **Alternativa mais segura (pesquisa de 2026-12-08):** os IDs de `device` mudam ao reconectar controles e o teclado/1º controle podem colidir no 0; então guardar um mapa `device → player_index` no momento de entrar (primeiro botão apertado) e ler `event.device` em `_input`, ou criar as ações por jogador em código (`InputMap.add_action`). Testar a variante do editor; se o mapeamento falhar, usar o mapa em código e anotar em Q2.
 - [ ] Instanciar **a mesma cena `Player` duas vezes**, com uma variável `player_index` que escolhe o prefixo das ações (`"p%d_" % player_index`).
 - **Checkpoint:** os dois personagens se movem **ao mesmo tempo**, sem um interferir no outro; desconectar o controle não derruba o jogo.
-- **Teste extra:** com **2 controles**, trocar quem é P1 e P2 e ver se o `device` continua correto.
+- **Teste extra:** com **2 controles**, desconectar e reconectar um deles (e trocar P1/P2) e ver se o jogador certo continua com o controle certo. No navegador, o controle só é detectado após o 1º botão apertado.
 
 ### Passo 3: tiro (15 min)
 - [ ] Ao apertar `fire`, criar um projétil (retângulo pequeno) na direção do personagem; some ao tocar algo ou sair da tela.
-- [ ] Munição simples por jogador (ex.: 12 tiros, recarga a cada 12, como no Guns, Gore & Cannoli).
+- [ ] Munição simples por jogador (ex.: 12 tiros, recarga a cada 12).
 - **Checkpoint:** cada jogador atira e a munição de um **não** altera a do outro.
 
 ### Passo 4: cobertura (30 min) → Q3
@@ -55,7 +55,7 @@
 - **Checkpoint:** jogando 3 minutos com os dois jogadores, dá para entender o que a cobertura faz **sem explicação**.
 
 ### Passo 5: exportar para web e testar (20 min) → Q4, Q5
-- [ ] Em **Project > Export**, adicionar o preset **Web**; manter **single-thread** (padrão, ADR 0001) e o **nome do arquivo de saída `index.html`** (o itch.io exige `index.html` na raiz).
+- [ ] Em **Project > Export**, adicionar o preset **Web**; deixar **Thread Support desligado** (single-thread existe desde o Godot 4.3 e dispensa SharedArrayBuffer no itch.io; *confirmar que é o padrão na 4.7*, ADR 0001). Relatos apontam áudio pior sem threads: o bipe do teste serve para checar isso e o **nome do arquivo de saída `index.html`** (o itch.io exige `index.html` na raiz).
 - [ ] Exportar para uma pasta limpa.
 - [ ] Abrir **por um servidor local** (não por `file://`), ex.: `python3 -m http.server` na pasta exportada, e testar em **Chromium e Firefox**.
 - [ ] Verificar: carrega sem tela preta; teclado e controle funcionam; **o som só toca depois de um clique** (adicione um bipe ao pressionar `fire` para testar).
